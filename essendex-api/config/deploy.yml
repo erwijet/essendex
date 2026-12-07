@@ -1,0 +1,34 @@
+service: essendex-api
+image: erwijet/essendex-api
+
+servers:
+  web: [web-1]
+
+ssh:
+  proxy: edge.holewinski.dev
+
+proxy:
+  ssl: false
+  host: api.essendex.holewinski.dev
+  app_port: 8080
+  healthcheck:
+    path: /readyz
+    interval: 3
+
+registry:
+  username: erwijet
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+env:
+  clear:
+    MODE: production
+  secret:
+    - POSTGRES_URL
+    - POSTGRES_USERNAME
+    - POSTGRES_PASSWORD
+    - BUCKET_ACCESS_KEY_ID
+    - BUCKET_SECRET_ACCESS_KEY

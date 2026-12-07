@@ -1,0 +1,24 @@
+ktor:
+  application:
+    modules:
+      - dev.holewinski.essendex.ApplicationKt.module
+  deployment:
+    port: 8080
+
+mode: "$MODE:local"
+
+oidc:
+  issuer: "$OIDC_ISSUER:https://sso.holewinski.dev/dex"
+  audience: "$OIDC_AUDIENCE:essendex"
+
+db:
+  url: $POSTGRES_URL
+  username: $POSTGRES_USERNAME
+  password: $POSTGRES_PASSWORD
+
+bucket:
+  endpoint: "$BUCKET_ENDPOINT:https://bucket.holewinski.dev"
+  region: "$BUCKET_REGION:garage"
+  name: "$BUCKET_NAME:essendex"
+  accessKeyId: "$BUCKET_ACCESS_KEY_ID"
+  secretAccessKey: "$BUCKET_SECRET_ACCESS_KEY"
